@@ -1,0 +1,28 @@
+version: "3.8"
+
+services:
+  frontend:
+    image: node:20-alpine
+    container_name: mane_haghighi_frontend
+    working_dir: /app
+    restart: unless-stopped
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:3000
+    ports:
+      - "3001:3000"
+    volumes:
+      - .:/app
+    command: sh -c "yarn install && yarn dev"
+    depends_on:
+      - backend
+    networks:
+      - app_network
+
+  backend:
+    external: true
+    name: mane_haghighi_app
+    # backend config is managed in ../api/docker-compose.yml
+
+networks:
+  app_network:
+    external: true
