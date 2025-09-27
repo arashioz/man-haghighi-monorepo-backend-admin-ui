@@ -24,6 +24,7 @@ pids
 # Coverage directory used by tools like istanbul
 coverage
 
+./apps/api/src/static
 # nyc test coverage
 .nyc_output
 
